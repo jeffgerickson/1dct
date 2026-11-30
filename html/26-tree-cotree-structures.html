@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>26-tree-cotree-structures</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       font-size: 18px;
       color: #1a1a1a;
@@ -61,6 +64,10 @@
     img {
       max-width: 100%;
     }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
     h1, h2, h3, h4, h5, h6 {
       margin-top: 1.4em;
     }
@@ -104,8 +111,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid #1a1a1a;
       height: 1px;
       margin: 1em 0;
     }
@@ -164,13 +171,9 @@
     }
   </style>
   
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-  <script
+  <script defer=""
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
   type="text/javascript"></script>
-  <!--[if lt IE 9]>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
-  <![endif]-->
 </head>
 <body>
 <h1 data-number="1" id="homotopy-in-surface-mapsalpha"><span
@@ -438,7 +441,7 @@ class="math inline">\(\textsl{tail}(d)\)</span> to <span
 class="math inline">\(\textsl{head}(d)\)</span>.
 </dd>
 <dd>
-<p>Consider the fundamental domain <span class="math inline">\(\Delta =
+Consider the fundamental domain <span class="math inline">\(\Delta =
 \Sigma \mathbin{\backslash\!\!\backslash} (T\cup L)\)</span>. The dart
 <span class="math inline">\(d\)</span> is a boundary-to-boundary chord
 through the interior of <span class="math inline">\(\Delta\)</span>.
@@ -452,7 +455,7 @@ path <span class="math inline">\(\pi\)</span> projects to a walk in the
 cut graph <span class="math inline">\(T\cup L\)</span> from <span
 class="math inline">\(\textsf{tail}_\Sigma(d)\)</span> to <span
 class="math inline">\(\textsf{head}_\Sigma(d)\)</span>. <span
-class="math inline">\(\qquad\square\)</span></p>
+class="math inline">\(\qquad\square\)</span>
 </dd>
 </dl>
 <p>Let <span class="math inline">\(\mathcal{L}^*\)</span> denote the set
@@ -491,31 +494,31 @@ v_0{\to}v_1{\to}v_2{\to}\cdots{\to}v_L\)</span>, where <span
 class="math inline">\(v_0 = v_L = x\)</span>. We easily observe that
 <span class="math inline">\(w\)</span> is homotopic to the concatenation
 of paths <span class="math display">\[
-\begin{aligned}
-\textsf{path}(v_0)
-    \cdot v_0{\to}v_1
-    \cdot \textsf{rev}(\textsf{path}(v_1))
-&amp;\cdot
-    \textsf{path}(v_1)
-    \cdot v_1{\to}v_2
-    \cdot \textsf{rev}(\textsf{path}(v_2))
-\cdots
-\\
-&amp;\cdots
-    \textsf{path}(v_{i-1})
-    \cdot v_{i-1}{\to}v_i
-    \cdot \textsf{rev}(\textsf{path}(v_i)) \cdots
-\\
-&amp;\cdots
-\textsf{path}(v_{L-1})
-    \cdot v_{L-1}{\to}v_L
-    \cdot \textsf{rev}(\textsf{path}(v_L))
-\\
-= \textsf{loop}(v_0{\to}v_1)
-    \cdot \textsf{loop}(v_1{\to}v_2)
-    \cdots &amp; \textsf{loop}(v_{i-1}{\to}v_i)
-    \cdots \textsf{loop}(v_{L-1}{\to}v_L)
-\end{aligned}
+  \begin{aligned}
+  \textsf{path}(v_0)
+      \cdot v_0{\to}v_1
+      \cdot \textsf{rev}(\textsf{path}(v_1))
+  &amp;\cdot
+      \textsf{path}(v_1)
+      \cdot v_1{\to}v_2
+      \cdot \textsf{rev}(\textsf{path}(v_2))
+  \cdots
+  \\
+  &amp;\cdots
+      \textsf{path}(v_{i-1})
+      \cdot v_{i-1}{\to}v_i
+      \cdot \textsf{rev}(\textsf{path}(v_i)) \cdots
+  \\
+  &amp;\cdots
+  \textsf{path}(v_{L-1})
+      \cdot v_{L-1}{\to}v_L
+      \cdot \textsf{rev}(\textsf{path}(v_L))
+  \\
+  = \textsf{loop}(v_0{\to}v_1)
+      \cdot \textsf{loop}(v_1{\to}v_2)
+      \cdots &amp; \textsf{loop}(v_{i-1}{\to}v_i)
+      \cdots \textsf{loop}(v_{L-1}{\to}v_L)
+  \end{aligned}
 \]</span> because the initial path <span
 class="math inline">\(\textsf{path}(v_0)\)</span> and final path <span
 class="math inline">\(\textsf{rev}(\textsf{path}(v_L))\)</span> are both
@@ -524,10 +527,10 @@ class="math inline">\(T\)</span> is immediately followed by its
 reversal.
 </dd>
 <dd>
-<p>Thus, it suffices to argue that every fundamental loop <span
+Thus, it suffices to argue that every fundamental loop <span
 class="math inline">\(\textsf{loop}(d)\)</span> is homotopic to a loop
 in <span class="math inline">\(\mathcal{L}^*\)</span>. Again, in light
-of the previous lemma, there are only two cases to consider:</p>
+of the previous lemma, there are only two cases to consider:
 </dd>
 <dd>
 <ul>
@@ -567,7 +570,7 @@ class="header-section-number">1.7</span> Aptly Named Sir</h2>
 <ul>
 <li>Pants decompositions (except possibly in passing)</li>
 </ul>
-<aside id="footnotes" class="footnotes footnotes-end-of-document"
+<section id="footnotes" class="footnotes footnotes-end-of-document"
 role="doc-endnotes">
 <hr />
 <ol>
@@ -581,6 +584,6 @@ of the unit square (or any other parallelogram) in the plane. Homotopy
 testing on the flat torus is nearly trivial.<a href="#fnref2"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
-</aside>
+</section>
 </body>
 </html>

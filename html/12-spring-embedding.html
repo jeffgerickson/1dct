@@ -268,8 +268,8 @@ class="header-section-number">1.1</span> Outer Face is Outer</h2>
 <span class="math inline">\(G\)</span> has a <em>unique</em> embedding
 on the sphere (up to homeomorphism), or equivalently, a <em>unique</em>
 planar rotation system (up to a global reflection). I will describe
-Whitney’s proof later in this note. Thus, in every planar embedding of
-<span class="math inline">\(G\)</span>, the faces are bounded by the
+Whitney’s proof at the end of this note. Thus, in every planar embedding
+of <span class="math inline">\(G\)</span>, the faces are bounded by the
 same set of cycles; we can reasonably call these cycles the <em>faces of
 <span class="math inline">\(G\)</span></em>.</p>
 <p>The definition of a Tutte drawing requires choosing one of the faces
@@ -335,6 +335,13 @@ class="math inline">\(\lambda_{u\mathord\to v} &gt; 0\)</span> defines a
 <span class="math display">\[\sum_{u\mathord\to v} \lambda_{u\mathord\to
 v} (p_v - p_u) = 0\]</span> for every interior vertex <span
 class="math inline">\(v\)</span> always has full rank.</p>
+<p><strong>Notice that this lemma does not use the fact that <span
+class="math inline">\(G\)</span> is planar!</strong></p>
+<p><strong>Discrete Gauss-Bonnet already implies that any Tutte drawing
+of any planar graph is a <em>weak</em> embedding with <em>weakly</em>
+convex faces, even if <span class="math inline">\(G\)</span> is not
+3-connected. In particular, no vertex is outside the outer
+face.</strong></p>
 <h2 data-number="1.2"
 id="laplacian-linear-systems-and-energy-minimization"><span
 class="header-section-number">1.2</span> Laplacian linear systems and
@@ -351,12 +358,13 @@ dart coefficients are symmetric.</p>
 (first-order linear) spring with spring constant <span
 class="math inline">\(\omega_{uv} = \lambda_{u\mathord\to v} =
 \lambda_{v\mathord\to u}\)</span>. Hooke’s Law<a href="#fn4"
-class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>
-states that extending this spring to length <span
-class="math inline">\(\ell\)</span> requires force proportional to <span
-class="math inline">\(\omega_{uv}\ell\)</span>, and therefore (by
-integration) the potential energy stored in the spring is <span
-class="math inline">\(\omega_{uv}\ell^2/2\)</span>.</p>
+class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a><a
+href="#fn5" class="footnote-ref" id="fnref5"
+role="doc-noteref"><sup>5</sup></a> states that extending this spring to
+length <span class="math inline">\(\ell\)</span> requires force
+proportional to <span class="math inline">\(\omega_{uv}\ell\)</span>,
+and therefore (by integration) the potential energy stored in the spring
+is <span class="math inline">\(\omega_{uv}\ell^2/2\)</span>.</p>
 <p>For any vertex placement <span class="math inline">\(p \in
 (\mathbb{R}^2)^V\)</span>, the total potential energy in the network of
 springs is <span class="math display">\[
@@ -364,8 +372,8 @@ springs is <span class="math display">\[
                     \omega_{uv} \| p_u - p_v \|^2.
 \]</span> If we fix the positions of the outer vertices, <span
 class="math inline">\(\Phi\)</span> becomes a strictly convex<a
-href="#fn5" class="footnote-ref" id="fnref5"
-role="doc-noteref"><sup>5</sup></a> function of the interior vertex
+href="#fn6" class="footnote-ref" id="fnref6"
+role="doc-noteref"><sup>6</sup></a> function of the interior vertex
 coordinates. If we let the interior vertex positions vary, the network
 of springs will come to rest at a configuration with locally minimal
 potential energy. The unique minimum of <span
@@ -380,8 +388,8 @@ class="math inline">\(u\)</span>. In other words, all the forces on
 <span class="math inline">\(u\)</span> cancel. The underlying matrix of
 this linear system is called a weighted <em>Laplacian</em> matrix of
 <span class="math inline">\(G\)</span>. This matrix is positive
-definite<a href="#fn6" class="footnote-ref" id="fnref6"
-role="doc-noteref"><sup>6</sup></a> and therefore non-singular, so a
+definite<a href="#fn7" class="footnote-ref" id="fnref7"
+role="doc-noteref"><sup>7</sup></a> and therefore non-singular, so a
 unique equilibrium configuration always exists.</p>
 <p>When the dart coefficients are not symmetric, this physical intuition
 goes out the window; the linear system of balance equations is no longer
@@ -510,8 +518,8 @@ class="math inline">\(G\)</span> to be 3-connected. The main technical
 challenge in proving Tutte’s theorem is showing that if <span
 class="math inline">\(G\)</span> is 3-connected, then every Tutte
 drawing of <span class="math inline">\(G\)</span> is non-degenerate. The
-assumption of 3-connectivity is necessary<a href="#fn7"
-class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>—if
+assumption of 3-connectivity is necessary<a href="#fn8"
+class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>—if
 <span class="math inline">\(G\)</span> is 2-connected but not
 3-connected, then some subgraphs of <span
 class="math inline">\(G\)</span> can degenerate to line segments in the
@@ -651,19 +659,23 @@ class="math inline">\(s\)</span> and <span
 class="math inline">\(t\)</span> be the endpoints of <span
 class="math inline">\(P\)</span>. Let <span
 class="math inline">\(P&#39;\)</span> be a path from <span
-class="math inline">\(l\)</span> to <span
-class="math inline">\(r\)</span> through the union of the faces incident
-to <span class="math inline">\(uv\)</span>, crossing the edge <span
+class="math inline">\(s\)</span> to <span
+class="math inline">\(t\)</span> through the face union <span
+class="math inline">\(f\cup f&#39;\)</span> that is disjoint from <span
+class="math inline">\(u\)</span> and <span
+class="math inline">\(v\)</span> but crosses the edge <span
 class="math inline">\(uv\)</span> once. The closed curve <span
-class="math inline">\(C = P + P&#39;\)</span> separates <span
-class="math inline">\(u\)</span> from <span
-class="math inline">\(v\)</span>. Thus, by the Jordan curve theorem,
-every path <span class="math inline">\(Q\)</span> from <span
-class="math inline">\(u\)</span> to <span
+class="math inline">\(C = P + P&#39;\)</span> crosses the edge <span
+class="math inline">\(uv\)</span> once, so exactly one of the vertices
+<span class="math inline">\(u\)</span> and <span
+class="math inline">\(v\)</span> is in the interior of <span
+class="math inline">\(C\)</span>. The Jordan curve theorem now implies
+that every path from <span class="math inline">\(u\)</span> to <span
 class="math inline">\(v\)</span> crosses <span
-class="math inline">\(C\)</span>, which implies that either <span
-class="math inline">\(Q=uv\)</span> or <span
-class="math inline">\(Q\)</span> contains a vertex of <span
+class="math inline">\(C\)</span>. Every path in <span
+class="math inline">\(G\)</span> that crosses <span
+class="math inline">\(C\)</span> contains the edge <span
+class="math inline">\(uv\)</span> or a vertex of <span
 class="math inline">\(P\)</span>. <span
 class="math inline">\(\qquad\square\)</span>
 </dd>
@@ -1144,7 +1156,7 @@ transition probabilities of a (backward) random walk. Both
 formalizations lead to the same Tutte drawing.<a href="#fnref3"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>Robert Hooke time-stamped his “true Theory of Elasticity
-or Springiness” in 1676 using the anagram <em>ceiiinosssttuv</em>; two
+or Springiness” in 1676 using the anagram <em>ceiiinosssttuu</em>; two
 years later he reveelad the unscrambled Theory <em>ut tensio, sic
 vis</em> (“As the extension, so the force”). Another anagram
 <em>abcccddeeeeefggiiiiiiiillmmmmnnnnnooprrsssttttttuuuuuuuux</em> in
@@ -1157,16 +1169,27 @@ priority for their results before publishing them in detail; Hooke most
 likely published these anagrams to avoid being scooped by Isaac
 Newton.<a href="#fnref4" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>The Hessian of <span class="math inline">\(\Phi\)</span>
-is positive definite, meaning all of its eigenvalues are positive.<a
-href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>The Laplacian matrix is just the Hessian of <span
-class="math inline">\(\Phi\)</span>.<a href="#fnref6"
+<li id="fn5"><p>Yes, those anagrams are correct; <em>u</em> and
+<em>v</em> are the same letter in Latin. Classical Latin used the
+upper-case form <em>V</em> and lower-case (first cursive and later
+uncial) forms more closely resembling <em>u</em>. To first
+approximation, medieval Latin used <em>v</em> at the start of words and
+<em>u</em> elsewhere (for example: <em>vniuersum</em>), and later used
+<em>v</em> when the letter is used as a consonant and <em>u</em> when it
+is used as a vowel (for example: <em>universum</em>), but mediæval
+Speling wass ne’er entyrly consisstant. Modern transcriptions of
+classical Latin have inherited this inconsistency.<a href="#fnref5"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn7"><p>In fact, we only need the weaker assumption that <span
+<li id="fn6"><p>The Hessian of <span class="math inline">\(\Phi\)</span>
+is positive definite, meaning all of its eigenvalues are positive.<a
+href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>The Laplacian matrix is just the Hessian of <span
+class="math inline">\(\Phi\)</span>.<a href="#fnref7"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>In fact, we only need the weaker assumption that <span
 class="math inline">\(G\)</span> is <em>internally</em> 3-connected,
 meaning each interior vertex has three vertex-disjoint paths to the
-outer face.<a href="#fnref7" class="footnote-back"
+outer face.<a href="#fnref8" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>

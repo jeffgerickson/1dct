@@ -43,7 +43,7 @@ It is not hard to see that 3-connectivity is required.  If $G$ has an articulati
 
 ## Outer Face is Outer
 
-Whitney (1932) proved that every simple 3-connected planar graph $G$ has a _unique_ embedding on the sphere (up to homeomorphism), or equivalently, a _unique_ planar rotation system (up to a global reflection).  I will describe Whitney's proof later in this note.  Thus, in every planar embedding of $G$, the faces are bounded by the same set of cycles; we can reasonably call these cycles the _faces of $G$_.
+Whitney (1932) proved that every simple 3-connected planar graph $G$ has a _unique_ embedding on the sphere (up to homeomorphism), or equivalently, a _unique_ planar rotation system (up to a global reflection).  I will describe Whitney's proof at the end of this note.  Thus, in every planar embedding of $G$, the faces are bounded by the same set of cycles; we can reasonably call these cycles the _faces of $G$_.
 
 The definition of a Tutte drawing requires choosing one of the faces of $G$ to be the outer face $f_\infty$.  We call the vertices of $f_\infty$ _boundary_ vertices, and the remaining vertices of $G$ _interior_ vertices.  Similarly, we call the edges of $f_\infty$ _boundary_ edges, and the remaining edges of $G$ _interior_ edges.  This terminology is justified by the following observation:
 
@@ -61,15 +61,21 @@ The definition of a Tutte drawing requires choosing one of the faces of $G$ to b
 
 The same elimination argument implies that _every_ assignment of positive dart coefficients $\lambda_{u\mathord\to v} > 0$ defines a _unique_ Tutte drawing; the linear system containing the equation $$\sum_{u\mathord\to v} \lambda_{u\mathord\to v} (p_v - p_u) = 0$$ for every interior vertex $v$ always has full rank.
 
+**Notice that this lemma does not use the fact that $G$ is planar!**
+
+**Discrete Gauss-Bonnet already implies that any Tutte drawing of any planar graph is a _weak_ embedding with _weakly_ convex faces, even if $G$ is not 3-connected.  In particular, no vertex is outside the outer face.**
+
 ## Laplacian linear systems and energy minimization
 
 Tutte's original formulation required that every interior vertex lie at the center of mass of its neighbors; this is equivalent to requiring $\lambda_{u\mathord\to v} = 1$ for every dart $u\mathord\to v$.[^tutte]  More generally, the physical interpretation in terms of springs corresponds to the special case where dart coefficients are symmetric.
 
 [^tutte]: It is sometimes more convenient to formalize Tutte's description as $\lambda_{u\mathord\to v} = 1/\deg(v)$, so that the weights of all darts into each vertex $v$ sum to $1$.  This formalization is inconsistent with the physical spring analogy, but instead treats weights as transition probabilities of a (backward) random walk.  Both formalizations lead to the same Tutte drawing.
 
-Suppose each edge $uv$ is to a (first-order linear) spring with spring constant $\omega_{uv} = \lambda_{u\mathord\to v} = \lambda_{v\mathord\to u}$.  Hooke’s Law[^hooke] states that extending this spring to length $\ell$ requires force proportional to $\omega_{uv}\ell$, and therefore (by integration) the potential energy stored in the spring is $\omega_{uv}\ell^2/2$.
+Suppose each edge $uv$ is to a (first-order linear) spring with spring constant $\omega_{uv} = \lambda_{u\mathord\to v} = \lambda_{v\mathord\to u}$.  Hooke's Law[^hooke][^latin] states that extending this spring to length $\ell$ requires force proportional to $\omega_{uv}\ell$, and therefore (by integration) the potential energy stored in the spring is $\omega_{uv}\ell^2/2$.
 
-[^hooke]: Robert Hooke time-stamped his “true Theory of Elasticity or Springiness” in 1676 using the anagram _ceiiinosssttuv_; two years later he reveelad the unscrambled Theory _ut tensio, sic vis_ (“As the extension, so the force”).  Another anagram _abcccddeeeeefggiiiiiiiillmmmmnnnnnooprrsssttttttuuuuuuuux_ in the same 1676 publication was only revealed after Hooke’s death to encode the observation _Ut pendet continuum flexile, sic stabit contiguum rigidum inversum_ (“As hangs a flexible cable so, inverted, stand the touching pieces of an arch.”)  Anagrams and codes were a common method for 17th- and 18th-century scientists to establish priority for their results before publishing them in detail; Hooke most likely published these anagrams to avoid being scooped by Isaac Newton. 
+[^hooke]: Robert Hooke time-stamped his “true Theory of Elasticity or Springiness” in 1676 using the anagram _ceiiinosssttuu_; two years later he reveelad the unscrambled Theory _ut tensio, sic vis_ (“As the extension, so the force”).  Another anagram _abcccddeeeeefggiiiiiiiillmmmmnnnnnooprrsssttttttuuuuuuuux_ in the same 1676 publication was only revealed after Hooke's death to encode the observation _Ut pendet continuum flexile, sic stabit contiguum rigidum inversum_ (“As hangs a flexible cable so, inverted, stand the touching pieces of an arch.”)  Anagrams and codes were a common method for 17th- and 18th-century scientists to establish priority for their results before publishing them in detail; Hooke most likely published these anagrams to avoid being scooped by Isaac Newton. 
+
+[^latin]: Yes, those anagrams are correct; _u_ and _v_ are the same letter in Latin.  Classical Latin used the upper-case form _V_ and lower-case (first cursive and later uncial) forms more closely  resembling _u_.  To first approximation, medieval Latin used _v_ at the start of words and _u_ elsewhere (for example: _vniuersum_), and later used _v_ when the letter is used as a consonant and _u_ when it is used as a vowel (for example: _universum_), but mediæval Speling wass ne’er  entyrly consisstant.  Modern transcriptions of classical Latin have inherited this inconsistency. 
 
 For any vertex placement $p \in (\mathbb{R}^2)^V$, the total potential energy in the network of springs is 
 $$
@@ -137,7 +143,6 @@ None of the previous lemmas actually require the planar graph $G$ to be 3-connec
 
 ![A collinear vertex neighborhood implies a $K_{3,3}$ minor.](Fig/Tutte-not-all-collinear){ width=45% }
 
-
 **Both sides redux:**
 : _Every interior vertex $v$ has neighbors on both sides of any line through $p_v$._
 
@@ -149,7 +154,7 @@ It remains to prove that the faces of the Tutte drawing are nondegenerate.  Firs
 : _Let $uv$ be any edge of $G$, let $f$ and $f'$ be the faces incident to $uv$, and let $S$ and $S'$ be the vertices of these two faces other than $u$ and $v$.  Let $P$ be any path that starts at a vertex in $S$ and ends at a vertex of $S'$.  Then every path from $u$ to $v$ in $G$ either consists of the edge $uv$ or contains a vertex of $P$._
 
 **Proof:**
-: Fix any planar embedding of $G$ (not necessarily the Tutte drawing!) where $uv$ is an interior edge.  The faces incident to $uv$ are disjoint disks on either side of $uv$.  Let $s$ and $t$ be the endpoints of $P$.  Let $P'$ be a path from $l$ to $r$ through the union of the faces incident to $uv$, crossing the edge $uv$ once.  The closed curve $C = P + P'$ separates $u$ from $v$.  Thus, by the Jordan curve theorem, every path $Q$ from $u$ to $v$ crosses $C$, which implies that either $Q=uv$ or $Q$ contains a vertex of $P$.  $\qquad\square$
+: Fix any planar embedding of $G$ (not necessarily the Tutte drawing!) where $uv$ is an interior edge.  The faces incident to $uv$ are disjoint disks on either side of $uv$.  Let $s$ and $t$ be the endpoints of $P$.  Let $P'$ be a  path from $s$ to $t$ through the face union $f\cup f'$ that is disjoint from $u$ and $v$ but crosses the edge $uv$ once.  The closed curve $C = P + P'$ crosses the edge $uv$ once, so exactly one of the vertices $u$ and $v$ is in the interior of $C$.  The Jordan curve theorem now implies that every path from $u$ to $v$ crosses $C$.  Every path in $G$ that crosses $C$ contains the edge $uv$ or a vertex of $P$.  $\qquad\square$
 
 ![Geelen's lemma.](Fig/geelen){ width=30% }
 

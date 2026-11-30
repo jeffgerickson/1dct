@@ -50,7 +50,9 @@ Let me emphasize that a planar framework $(G,p)$ is a straight-line _drawing_ of
 
 A _stress_ is a function $\omega\colon E(G)\to\mathbb{R}$, or equivalently, a vector $\omega\in \mathbb{R}^m$.  A stress is _non-zero_ if $\omega(e)\ne 0$ for at least one edge $e$, and _strict_ if $\omega(e)\ne 0$ for every edge $e$.  We frequently abuse notation by defining $\omega(uv)=0$ when $uv$ is not an edge.  We also extend the function $\omega$ to the darts of $G$ by defining $\omega(\langle uv | ab \rangle) = \omega(uv)$.
 
-We can interpret each edge $e$ of a planar framework as a (first-order linear) spring with spring constant $|\omega(e)|$, under tension if $\omega(e)>0$ and under compression if $\omega(e)<0$.  Hooke’s Law implies that each edge $uv$ imparts a force of $\omega(uv) \cdot (p(v) - p(u)) = \omega(uv)\cdot \Delta(u\mathord\to v)$ to vertex $v$.
+We can _intuitively_ interpret each edge $e$ of a planar framework as a spring with spring constant $|\omega(e)|$, under tension if $\omega(e)>0$ and under compression if $\omega(e)<0$.  Each edge $uv$ imparts a “force” of $\omega(uv) \cdot (p(v) - p(u)) = \omega(uv)\cdot \Delta(u\mathord\to v)$ to vertex $v$.[^nothooke]
+
+[^nothooke]: This interpretation is consistent with Hooke's Law for linear springs with rest length zero _under tension_, but not for springs under compression.
 
 A stress $\omega$ is called an _equilibrium_ stress (or a _self-stress_) if the net force on every vertex is zero; that is, for every vertex $v$ we have
 $$ \sum_u \omega(uv) \cdot (p(v) - p(u)) = \binom{0}{0}$$
@@ -64,33 +66,41 @@ Because stress coefficients are allowed to be negative, this unique critical poi
 
 ### 1-Forms and Discrete Integration
 
-A _discrete 1-form_ (or _1-cochain_, or _voltage assignment_, or _pseudoflow_) on $G$ is an anti-symmetric function $\phi\colon D(G) \to R$ from the darts of $G$ to some additive abelian group $R$, where anti-symmetry means $\phi(d) = -\phi(\textsf{rev}(d))$ for every dart $d$.  Here we consider only 1-chains over the vector spaces $\mathbb{R}$ and $\mathbb{R}^2$.  (Let me emphasize here that a stress is not a 1-form!)
+A _discrete $1$-form_ (or _$1$-(co)chain_, or _voltage assignment_, or _pseudoflow_) on $G$ is an anti-symmetric function $\phi\colon D(G) \to R$ from the darts of $G$ to some additive abelian group $R$, where anti-symmetry means $\phi(d) = -\phi(\textsf{rev}(d))$ for every dart $d$.  Here we consider only $1$-forms over the vector spaces $\mathbb{R}$ and $\mathbb{R}^2$.  (Let me emphasize here that a stress is not a $1$-form!)
 
-A 1-form is _exact_ if the sum of the values of the darts in any directed cycle is zero.  Exact 1-forms are also called _tensions_; they are also said to obey _Kirchhoff’s voltage law_.[^voltage]
+A $1$-form is _exact_ if the sum of the values of the darts in any directed cycle is zero.  Exact 1-forms are also called _tensions_; they are also said to obey _Kirchhoff's voltage law_.[^voltage]
 
-[^voltage]: The fact that not all _voltage_ assignments satisfy Kirchhoff’s _voltage_ law is an unfortunate byproduct of the term’s history.  See “red herring principle”.
+[^voltage]: The fact that not all _voltage_ assignments satisfy Kirchhoff's _voltage_ law is an unfortunate byproduct of the term's history.  See “red herring principle”.
 
-A _vertex potential_ (or _price function_ or _discrete $0$-form_) is any function $\pi\colon V(G)\to R$ over the vertices of $G$.  The _derivative_ (or _coboundary_) $\delta\pi$ of a $0$-form $\pi$ is the 1-form $\delta\pi(u\mathord\to v) := \pi(v) - \pi(u)$.
+A _discrete $0$-form_ (or $0$-(co)chain_, or _vertex potential_, or _price function_) is any function $\pi\colon V(G)\to R$ over the vertices of $G$.  The _derivative_ (or _coboundary_) $\delta\pi$ of a $0$-form $\pi$ is the $1$-form $\delta\pi(u\mathord\to v) := \pi(v) - \pi(u)$.
 
-**Lemma:** _A 1-form $\phi$ is exact if and only if $\phi$ is the derivative of a vertex potential._
+**Lemma:** _A $1$-form $\phi$ is exact if and only if $\phi$ is the derivative of a $0$-form._
 
 **Proof:**
-: The derivative $\delta\pi$ of any $0$-form $\pi$ is clearly exact.  On the other hand, given any exact $1$-form $\phi$, we can arbitrarily fix the potential $\pi(o)$ of an arbitrary vertex $o$, and then for any other vertex define $\pi(v)$ by summing (or “integrating”) $\phi$ along any path from $o$ to $v$.  Exactness of $\phi$ implies that $\pi(v)$ does not depend on which path we choose to sum along.  More generally, for any vertices $s$ and $t$, we can compute the potential difference $\pi(t)-\pi(s)$ by “integrating” $\phi$ along any $s$-to-$t$ path.
+: The derivative $\delta\pi$ of any $0$-form $\pi$ is clearly an exact $1$-form.  On the other hand, given any exact $1$-form $\phi$, we can arbitrarily fix the potential $\pi(o)$ of an arbitrary vertex $o$, and then for any other vertex define $\pi(v)$ by summing (or “integrating”) $\phi$ along any path from $o$ to $v$.  Exactness of $\phi$ implies that $\pi(v)$ does not depend on which path we choose to sum along.  More generally, for any vertices $s$ and $t$, we can compute the potential difference $\pi(t)-\pi(s)$ by “integrating” $\phi$ along any $s$-to-$t$ path.
 
 In particular, for any fixed planar framework $(G, p)$, the _displacement_ function $\Delta \colon D(G) \to \mathbb{R}^2$ defined by $\Delta(u\mathord\to v) = p(v) - p(u)$ is an exact 1-form.
 
-A 1-form over a 3-connected planar graph (or more generally, any surface map) is _closed_ if the sum of the values of the darts in any _face boundary_ of $G$ sum to zero.  Exact 1-forms are also called _cocirculations_.
+A $1$-form over a $3$-connected planar graph (or more generally, any surface map) is _closed_ if the sum of the values of the darts in any _face boundary_ of $G$ sum to zero.  Exact $1$-forms are also called _cocirculations_.
 
 **Lemma:**
-: _Let $G$ be an arbitrary 3-connected planar graph.  A 1-form on $G$ is closed **if and only if** it is exact._
+: _Let $G$ be an arbitrary $3$-conected planar graph.  A $1$-form on $G$ is closed **if and only if** it is exact._
 
 **Proof:**
-: Every face boundary in $G$ is a directed cycle by definition, so every exact 1-form is trivially closed (even if the graph $G$ is not planar).  The Jordan curve theorem applied to any planar embedding of $G$ implies that every directed cycle in $G$ is a sum (or symmetric difference) of directed face boundaries.  $\qquad\square$
+: Every face boundary in $G$ is a directed cycle by definition, so every exact $1$-form is trivially closed (even if the graph $G$ is not planar).
+
+The Jordan curve theorem applied to any planar embedding of $G$ implies that every directed cycle in $G$ is a sum of directed face boundaries.  Specifically, for any $1$-form $\phi$ and for any closed walk $W$, we have
+$$\begin{aligned}
+	\phi(W) &:= \sum_{d\in W} \phi(d)\\
+	&= \sum_f \left( \textsf{wind}(W, f) \cdot \sum_{d \colon \textsf{left}(d) = f} \phi(d) \right),
+\end{aligned}$$
+where $f$ ranges over the faces of $G$, and $\textsf{wind}(W, f)$ denotes the winding number of $W$ around any point in face $f$.  By definition, if $\phi$ is closed, then $\sum_{\textsf{left}(d)=f} \phi(d) = 0$ for every face $f$, and thus $\phi(W) = 0$.
+$\qquad\square$
 
 
 ## Reciprocal diagrams
 
-A _reciprocal diagram_ for a planar framework $(G, p)$ is another planar framework $(G^*, p^*)$ such that $G^*$ and $G$ are dual and corresponding edges in $G$ and $G^*$ are mapped to orthogonal segments by $p$ and $p^*$, respectively.  Two reciprocal diagrams are _equivalent_ if one is a translation of the other.  For any vector $v\in \mathbb{R}^2$, let $v^\perp$ denote the result of rotating $v$ a quarter turn counterclockwise: $\binom{x}{y}^\perp =  \binom{-y}{x}$.
+A _reciprocal diagram_ for a planar framework $(G, p)$ is another planar framework $(G^*, p^*)$ such that $G$ and $G^*$ are dual graphs and corresponding edges in $G$ and $G^*$ are mapped to orthogonal segments by $p$ and $p^*$, respectively.  Two reciprocal diagrams are _equivalent_ if one is a translation of the other.  For any vector $v\in \mathbb{R}^2$, let $v^\perp$ denote the result of rotating $v$ a quarter turn counterclockwise: $\binom{x}{y}^\perp =  \binom{-y}{x}$.
 
 **Theorem [Maxwell, Whiteley]:**
 : _There is a bijection between equilibrium stresses $\omega$ for $(G, p)$ and equivalence classes of reciprocal diagrams $(G^*, p^*)$.  Moreover, the stress $\omega^*(e) = 1/\omega(e)$ is an equilibrium stress for every reciprocal diagram $(G^*, p^*)$, and the corresponding equivalence class of reciprocal diagrams of any $(G^*, p^*)$ contains $(G,p)$._
@@ -113,18 +123,18 @@ $$\begin{aligned}
 	=
 	\binom{0}{0}.
 \end{aligned}$$
-Thus, the function $\Delta^*$ is a closed 1-form in the dual graph $G^*$.  \textbf{Because $G^*$ is a 3-connected planar graph}, it follows that $\Delta^*$ is an _exact_ 1-form on $G^*$.  Thus, there is a potential function $p^*$ on the vertices of $G^*$ such that $\Delta^*(a\mathord\to b) = p^*(b) - p^*(a)$ for all dual darts $a\mathord\to b$; moreover, $p^*$ is unique up to translation.  By construction, the framework $(G^*, p^*)$ is a reciprocal diagram of $(G,p)$.
+Thus, the function $\Delta^*$ is a closed 1-form in the dual graph $G^*$.  \textbf{\boldmath Because $G^*$ is a 3-connected planar graph}, it follows that $\Delta^*$ is an _exact_ 1-form on $G^*$.  Thus, there is a potential function $p^*$ on the vertices of $G^*$ such that $\Delta^*(a\mathord\to b) = p^*(b) - p^*(a)$ for all dual darts $a\mathord\to b$; moreover, $p^*$ is unique up to translation.  By construction, the framework $(G^*, p^*)$ is a reciprocal diagram of $(G,p)$.
 
 : On the other hand, let $(G^*, p^*)$ be any reciprocal diagram for $(G,p)$.  For each dart $d = \langle uv | ab \rangle$, there is a unique real number $\omega(d)$ such that
 $$
 	p^*(b) - p^*(a) = \omega(d) \cdot ( p(v) - p(u) )^\perp.
 $$
-Kirchoff’s voltage law in $(G^*, p^*)$ immediately implies that $\omega$ is an equilibrium stress for $(G, p)$.  $\qquad\square$
+Kirchoff's voltage law in $(G^*, p^*)$ immediately implies that $\omega$ is an equilibrium stress for $(G, p)$.  $\qquad\square$
 
 
 ## Polyhedral lifts
 
-A *lift* of a planar framework $(G,p)$ is another _height_ function $z\colon V(G)\to\mathbb{R}$, or equivalently, a vector $z\in \mathbb{R}^n$.  The position and height functions define a three-dimensional position function $\hat{p}\colon V(G)\to \mathbb{R}^3$ by concatenation: $\hat{p}(v) = (x(v), y(v), z(v))$, where $(x(v), y(v)) = p(v)$.  A lift of $(G,p)$ is _polyhedral_ if, for each face $f$ of $G$, the images $\hat{p}(v)$ of all vertices $v\in f$ are coplanar; a polyhedral lift is _trivial_ if all points $\hat{p}(v)$ are coplanar.  Finally, two polyhedral lifts $z$ and $z’$ are _equivalent_ if their difference a constant: $z(u) - z’(u) = z(v) - z’(v)$ for all vertices $u$ and $v$.  For example, every trivial lift is equivalent to the zero lift $h\equiv 0$.
+A *lift* of a planar framework $(G,p)$ is a _height_ function $z\colon V(G)\to\mathbb{R}$, or equivalently, a vector $z\in \mathbb{R}^n$.  The position and height functions define a three-dimensional position function $\hat{p}\colon V(G)\to \mathbb{R}^3$ by concatenation: $\hat{p}(v) = (x(v), y(v), z(v))$, where $(x(v), y(v)) = p(v)$.  A lift of $(G, p)$ is _polyhedral_ if, for each face $f$ of $G$, the images $\hat{p}(v)$ of all vertices $v\in f$ are coplanar; a polyhedral lift is _trivial_ if all points $\hat{p}(v)$ are coplanar.  Finally, two polyhedral lifts $z$ and $z'$ are _equivalent_ if their difference a constant: $z(u) - z'(u) = z(v) - z'(v)$ for all vertices $u$ and $v$.  For example, every trivial lift is equivalent to the zero lift $h\equiv 0$.
 
 **Theorem [Maxwell, Whiteley]:**
 : _There is a bijection between reciprocal diagrams $(G^*, p^*)$ of $(G,p)$ and equivalence classes of nontrivial polyhedral lifts of $(G,p)$._
@@ -177,7 +187,11 @@ Thus, the point $\hat{p}(v) = (x(v), y(v), z(v))$ lies on the supporting plane o
 
 ## A Non-Obvious Example: The "Anticube"
 
-Consider the planar framework $\Gamma = (G,p)$ shown below left, whose underlying graph $G$ is the standard cube graph, which is planar and 3-connected.  The six faces of the cube have vertices $1243$, $1276$, $2457$, $4365$, $3186$, and $5687$.  (Short orthogonal edges have stress coefficient $6$; long orthogonal edges have stress coefficient $3$; diagonal edges have stress coefficient $-4$.)
+Maxwell developed his theory of reciprocal frameworks for 3-connected planar frameworks, not only for _embedded_ frameworks.  Indeed, most of the examples in his exposition are not embeddings, and Maxwell treats the existence of an appropriate facial structure as obvious.
+
+![A reciprocal pair of planar frameworks, with parallel corresponding edges, from Maxwell (1864).](Fig/Maxwell-Fig3+III){ width=60% }
+
+Consider the framework $\Gamma = (G,p)$ shown below left, whose underlying graph $G$ is the standard cube graph, which is both planar and 3-connected.  The six faces of the cube have vertices $1243$, $1276$, $2457$, $4365$, $3186$, and $5687$; four of these faces are self-intersecting in this framework.  The figure shows an equilibrium stress for this framework, where short orthogonal edges have stress coefficient $6$, long orthogonal edges have stress coefficient $3$, and diagonal edges have stress coefficient $-4$.
 
 The resulting reciprocal framework $\Gamma^* = (G^*, p^*)$ is shown on the right, scaled down by a factor of $6$, along with its dual equilibrium stress.  (Dual vertices $A$ and $F$ actually coincide, but are perturbed apart to better illustrate the framework structure.)  The dual graph $G^*$ is the graph of the regular octahedron.  I computed this reciprocal framework by solving the system of linear equations $\Delta^*(a\mathord\to b) = p^*(b) - p^*(a)$, one for each dual edge, for the dual position vectors $p^*(a)$.
 
@@ -343,7 +357,7 @@ For embedded planar frameworks, positive-stress bars lift to locally convex edge
 
 ***Positive interior stresses lift to convex edges; negative interior stresses lift to concave edges.***
 
-***We can’t actually solve for negative boundary stresses for arbitrary outer faces, but we can for triangles.  Every simple planar map has either a face or a vertex of degree 3.***
+***We can't actually solve for negative boundary stresses for arbitrary outer faces, but we can for triangles.  Every simple planar map has either a face or a vertex of degree 3.***
 
 
 ## Non-3-connected Frameworks

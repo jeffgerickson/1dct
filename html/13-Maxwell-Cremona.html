@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>13-Maxwell-Cremona</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       font-size: 18px;
       color: #1a1a1a;
@@ -61,6 +64,10 @@
     img {
       max-width: 100%;
     }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
     h1, h2, h3, h4, h5, h6 {
       margin-top: 1.4em;
     }
@@ -104,8 +111,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid #1a1a1a;
       height: 1px;
       margin: 1em 0;
     }
@@ -164,13 +171,9 @@
     }
   </style>
   
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-  <script
+  <script defer=""
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
   type="text/javascript"></script>
-  <!--[if lt IE 9]>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
-  <![endif]-->
 </head>
 <body>
 <h1 data-number="1" id="maxwellcremona-correspondencebeta"><span
@@ -296,15 +299,16 @@ function <span class="math inline">\(\omega\)</span> to the darts of
 <span class="math inline">\(G\)</span> by defining <span
 class="math inline">\(\omega(\langle uv | ab \rangle) =
 \omega(uv)\)</span>.</p>
-<p>We can interpret each edge <span class="math inline">\(e\)</span> of
-a planar framework as a (first-order linear) spring with spring constant
-<span class="math inline">\(|\omega(e)|\)</span>, under tension if <span
-class="math inline">\(\omega(e)&gt;0\)</span> and under compression if
-<span class="math inline">\(\omega(e)&lt;0\)</span>. Hooke’s Law implies
-that each edge <span class="math inline">\(uv\)</span> imparts a force
-of <span class="math inline">\(\omega(uv) \cdot (p(v) - p(u)) =
-\omega(uv)\cdot \Delta(u\mathord\to v)\)</span> to vertex <span
-class="math inline">\(v\)</span>.</p>
+<p>We can <em>intuitively</em> interpret each edge <span
+class="math inline">\(e\)</span> of a planar framework as a spring with
+spring constant <span class="math inline">\(|\omega(e)|\)</span>, under
+tension if <span class="math inline">\(\omega(e)&gt;0\)</span> and under
+compression if <span class="math inline">\(\omega(e)&lt;0\)</span>. Each
+edge <span class="math inline">\(uv\)</span> imparts a “force” of <span
+class="math inline">\(\omega(uv) \cdot (p(v) - p(u)) = \omega(uv)\cdot
+\Delta(u\mathord\to v)\)</span> to vertex <span
+class="math inline">\(v\)</span>.<a href="#fn3" class="footnote-ref"
+id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
 <p>A stress <span class="math inline">\(\omega\)</span> is called an
 <em>equilibrium</em> stress (or a <em>self-stress</em>) if the net force
 on every vertex is zero; that is, for every vertex <span
@@ -321,44 +325,48 @@ previous lecture.</p>
 <h3 data-number="1.1.3" id="forms-and-discrete-integration"><span
 class="header-section-number">1.1.3</span> 1-Forms and Discrete
 Integration</h3>
-<p>A <em>discrete 1-form</em> (or <em>1-cochain</em>, or <em>voltage
-assignment</em>, or <em>pseudoflow</em>) on <span
+<p>A <em>discrete <span class="math inline">\(1\)</span>-form</em> (or
+<em><span class="math inline">\(1\)</span>-(co)chain</em>, or
+<em>voltage assignment</em>, or <em>pseudoflow</em>) on <span
 class="math inline">\(G\)</span> is an anti-symmetric function <span
 class="math inline">\(\phi\colon D(G) \to R\)</span> from the darts of
 <span class="math inline">\(G\)</span> to some additive abelian group
 <span class="math inline">\(R\)</span>, where anti-symmetry means <span
 class="math inline">\(\phi(d) = -\phi(\textsf{rev}(d))\)</span> for
 every dart <span class="math inline">\(d\)</span>. Here we consider only
-1-chains over the vector spaces <span
-class="math inline">\(\mathbb{R}\)</span> and <span
+<span class="math inline">\(1\)</span>-forms over the vector spaces
+<span class="math inline">\(\mathbb{R}\)</span> and <span
 class="math inline">\(\mathbb{R}^2\)</span>. (Let me emphasize here that
-a stress is not a 1-form!)</p>
-<p>A 1-form is <em>exact</em> if the sum of the values of the darts in
-any directed cycle is zero. Exact 1-forms are also called
-<em>tensions</em>; they are also said to obey <em>Kirchhoff’s voltage
-law</em>.<a href="#fn3" class="footnote-ref" id="fnref3"
-role="doc-noteref"><sup>3</sup></a></p>
-<p>A <em>vertex potential</em> (or <em>price function</em> or
-<em>discrete <span class="math inline">\(0\)</span>-form</em>) is any
-function <span class="math inline">\(\pi\colon V(G)\to R\)</span> over
-the vertices of <span class="math inline">\(G\)</span>. The
-<em>derivative</em> (or <em>coboundary</em>) <span
-class="math inline">\(\delta\pi\)</span> of a <span
-class="math inline">\(0\)</span>-form <span
-class="math inline">\(\pi\)</span> is the 1-form <span
+a stress is not a <span class="math inline">\(1\)</span>-form!)</p>
+<p>A <span class="math inline">\(1\)</span>-form is <em>exact</em> if
+the sum of the values of the darts in any directed cycle is zero. Exact
+1-forms are also called <em>tensions</em>; they are also said to obey
+<em>Kirchhoff’s voltage law</em>.<a href="#fn4" class="footnote-ref"
+id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>A <em>discrete <span class="math inline">\(0\)</span>-form</em> (or
+<span class="math inline">\(0\)</span>-(co)chain_, or <em>vertex
+potential</em>, or <em>price function</em>) is any function <span
+class="math inline">\(\pi\colon V(G)\to R\)</span> over the vertices of
+<span class="math inline">\(G\)</span>. The <em>derivative</em> (or
+<em>coboundary</em>) <span class="math inline">\(\delta\pi\)</span> of a
+<span class="math inline">\(0\)</span>-form <span
+class="math inline">\(\pi\)</span> is the <span
+class="math inline">\(1\)</span>-form <span
 class="math inline">\(\delta\pi(u\mathord\to v) := \pi(v) -
 \pi(u)\)</span>.</p>
-<p><strong>Lemma:</strong> <em>A 1-form <span
+<p><strong>Lemma:</strong> <em>A <span
+class="math inline">\(1\)</span>-form <span
 class="math inline">\(\phi\)</span> is exact if and only if <span
-class="math inline">\(\phi\)</span> is the derivative of a vertex
-potential.</em></p>
+class="math inline">\(\phi\)</span> is the derivative of a <span
+class="math inline">\(0\)</span>-form.</em></p>
 <dl>
 <dt><strong>Proof:</strong></dt>
 <dd>
 The derivative <span class="math inline">\(\delta\pi\)</span> of any
 <span class="math inline">\(0\)</span>-form <span
-class="math inline">\(\pi\)</span> is clearly exact. On the other hand,
-given any exact <span class="math inline">\(1\)</span>-form <span
+class="math inline">\(\pi\)</span> is clearly an exact <span
+class="math inline">\(1\)</span>-form. On the other hand, given any
+exact <span class="math inline">\(1\)</span>-form <span
 class="math inline">\(\phi\)</span>, we can arbitrarily fix the
 potential <span class="math inline">\(\pi(o)\)</span> of an arbitrary
 vertex <span class="math inline">\(o\)</span>, and then for any other
@@ -383,38 +391,59 @@ function <span class="math inline">\(\Delta \colon D(G) \to
 \mathbb{R}^2\)</span> defined by <span
 class="math inline">\(\Delta(u\mathord\to v) = p(v) - p(u)\)</span> is
 an exact 1-form.</p>
-<p>A 1-form over a 3-connected planar graph (or more generally, any
-surface map) is <em>closed</em> if the sum of the values of the darts in
-any <em>face boundary</em> of <span class="math inline">\(G\)</span> sum
-to zero. Exact 1-forms are also called <em>cocirculations</em>.</p>
+<p>A <span class="math inline">\(1\)</span>-form over a <span
+class="math inline">\(3\)</span>-connected planar graph (or more
+generally, any surface map) is <em>closed</em> if the sum of the values
+of the darts in any <em>face boundary</em> of <span
+class="math inline">\(G\)</span> sum to zero. Exact <span
+class="math inline">\(1\)</span>-forms are also called
+<em>cocirculations</em>.</p>
 <dl>
 <dt><strong>Lemma:</strong></dt>
 <dd>
-<em>Let <span class="math inline">\(G\)</span> be an arbitrary
-3-connected planar graph. A 1-form on <span
+<em>Let <span class="math inline">\(G\)</span> be an arbitrary <span
+class="math inline">\(3\)</span>-conected planar graph. A <span
+class="math inline">\(1\)</span>-form on <span
 class="math inline">\(G\)</span> is closed <strong>if and only
 if</strong> it is exact.</em>
 </dd>
 <dt><strong>Proof:</strong></dt>
 <dd>
 Every face boundary in <span class="math inline">\(G\)</span> is a
-directed cycle by definition, so every exact 1-form is trivially closed
-(even if the graph <span class="math inline">\(G\)</span> is not
-planar). The Jordan curve theorem applied to any planar embedding of
-<span class="math inline">\(G\)</span> implies that every directed cycle
-in <span class="math inline">\(G\)</span> is a sum (or symmetric
-difference) of directed face boundaries. <span
-class="math inline">\(\qquad\square\)</span>
+directed cycle by definition, so every exact <span
+class="math inline">\(1\)</span>-form is trivially closed (even if the
+graph <span class="math inline">\(G\)</span> is not planar).
 </dd>
 </dl>
+<p>The Jordan curve theorem applied to any planar embedding of <span
+class="math inline">\(G\)</span> implies that every directed cycle in
+<span class="math inline">\(G\)</span> is a sum of directed face
+boundaries. Specifically, for any <span
+class="math inline">\(1\)</span>-form <span
+class="math inline">\(\phi\)</span> and for any closed walk <span
+class="math inline">\(W\)</span>, we have <span
+class="math display">\[\begin{aligned}
+    \phi(W) &amp;:= \sum_{d\in W} \phi(d)\\
+    &amp;= \sum_f \left( \textsf{wind}(W, f) \cdot \sum_{d \colon
+\textsf{left}(d) = f} \phi(d) \right),
+\end{aligned}\]</span> where <span class="math inline">\(f\)</span>
+ranges over the faces of <span class="math inline">\(G\)</span>, and
+<span class="math inline">\(\textsf{wind}(W, f)\)</span> denotes the
+winding number of <span class="math inline">\(W\)</span> around any
+point in face <span class="math inline">\(f\)</span>. By definition, if
+<span class="math inline">\(\phi\)</span> is closed, then <span
+class="math inline">\(\sum_{\textsf{left}(d)=f} \phi(d) = 0\)</span> for
+every face <span class="math inline">\(f\)</span>, and thus <span
+class="math inline">\(\phi(W) = 0\)</span>. <span
+class="math inline">\(\qquad\square\)</span></p>
 <h2 data-number="1.2" id="reciprocal-diagrams"><span
 class="header-section-number">1.2</span> Reciprocal diagrams</h2>
 <p>A <em>reciprocal diagram</em> for a planar framework <span
 class="math inline">\((G, p)\)</span> is another planar framework <span
 class="math inline">\((G^*, p^*)\)</span> such that <span
-class="math inline">\(G^*\)</span> and <span
-class="math inline">\(G\)</span> are dual and corresponding edges in
-<span class="math inline">\(G\)</span> and <span
+class="math inline">\(G\)</span> and <span
+class="math inline">\(G^*\)</span> are dual graphs and corresponding
+edges in <span class="math inline">\(G\)</span> and <span
 class="math inline">\(G^*\)</span> are mapped to orthogonal segments by
 <span class="math inline">\(p\)</span> and <span
 class="math inline">\(p^*\)</span>, respectively. Two reciprocal
@@ -422,8 +451,8 @@ diagrams are <em>equivalent</em> if one is a translation of the other.
 For any vector <span class="math inline">\(v\in \mathbb{R}^2\)</span>,
 let <span class="math inline">\(v^\perp\)</span> denote the result of
 rotating <span class="math inline">\(v\)</span> a quarter turn
-counterclockwise: <span class="math inline">\(\binom{x}{y}^\perp =
-\binom{-y}{x}\)</span>.</p>
+counterclockwise: <span class="math inline">\(\binom{x}{y}^\perp
+=  \binom{-y}{x}\)</span>.</p>
 <dl>
 <dt><strong>Theorem [Maxwell, Whiteley]:</strong></dt>
 <dd>
@@ -445,22 +474,22 @@ stress for <span class="math inline">\((G,p)\)</span>. Define a 1-form
 <span class="math inline">\(\Delta^*\colon
 D(G^*)\to\mathbb{R}^2\)</span>, which might be called the <em>dual
 displacement function</em>, by setting <span class="math display">\[
-\Delta^*(d^*)
-:= \omega(d)\cdot \Delta(d)^\perp
+  \Delta^*(d^*)
+  := \omega(d)\cdot \Delta(d)^\perp
 \]</span> for every dart <span class="math inline">\(d\)</span> of <span
 class="math inline">\(G\)</span>. For any face <span
 class="math inline">\(v^*\)</span> of the dual graph <span
 class="math inline">\(G^*\)</span>, equilibrium implies that <span
 class="math display">\[\begin{aligned}
-\sum_{d^* \colon v^* = \textsf{left}(d^*)} \Delta^*(d^*)
-&amp;=
-\sum_{d \colon v = \textsf{head}(d)} \omega(d)\cdot\Delta(d)^\perp
+  \sum_{d^* \colon v^* = \textsf{left}(d^*)} \Delta^*(d^*)
+  &amp;=
+  \sum_{d \colon v = \textsf{head}(d)} \omega(d)\cdot\Delta(d)^\perp
 \\  &amp;=
-\sum_{u} \omega(uv) \cdot \Delta(u\mathord\to v)^\perp
-=
-\binom{0}{0}^\perp
-=
-\binom{0}{0}.
+  \sum_{u} \omega(uv) \cdot \Delta(u\mathord\to v)^\perp
+  =
+  \binom{0}{0}^\perp
+  =
+  \binom{0}{0}.
 \end{aligned}\]</span> Thus, the function <span
 class="math inline">\(\Delta^*\)</span> is a closed 1-form in the dual
 graph <span class="math inline">\(G^*\)</span>. , it follows that <span
@@ -477,32 +506,32 @@ p^*)\)</span> is a reciprocal diagram of <span
 class="math inline">\((G,p)\)</span>.
 </dd>
 <dd>
-<p>On the other hand, let <span class="math inline">\((G^*,
-p^*)\)</span> be any reciprocal diagram for <span
+On the other hand, let <span class="math inline">\((G^*, p^*)\)</span>
+be any reciprocal diagram for <span
 class="math inline">\((G,p)\)</span>. For each dart <span
 class="math inline">\(d = \langle uv | ab \rangle\)</span>, there is a
 unique real number <span class="math inline">\(\omega(d)\)</span> such
 that <span class="math display">\[
-p^*(b) - p^*(a) = \omega(d) \cdot ( p(v) - p(u) )^\perp.
+  p^*(b) - p^*(a) = \omega(d) \cdot ( p(v) - p(u) )^\perp.
 \]</span> Kirchoff’s voltage law in <span class="math inline">\((G^*,
 p^*)\)</span> immediately implies that <span
 class="math inline">\(\omega\)</span> is an equilibrium stress for <span
 class="math inline">\((G, p)\)</span>. <span
-class="math inline">\(\qquad\square\)</span></p>
+class="math inline">\(\qquad\square\)</span>
 </dd>
 </dl>
 <h2 data-number="1.3" id="polyhedral-lifts"><span
 class="header-section-number">1.3</span> Polyhedral lifts</h2>
 <p>A <em>lift</em> of a planar framework <span
-class="math inline">\((G,p)\)</span> is another <em>height</em> function
-<span class="math inline">\(z\colon V(G)\to\mathbb{R}\)</span>, or
+class="math inline">\((G,p)\)</span> is a <em>height</em> function <span
+class="math inline">\(z\colon V(G)\to\mathbb{R}\)</span>, or
 equivalently, a vector <span class="math inline">\(z\in
 \mathbb{R}^n\)</span>. The position and height functions define a
 three-dimensional position function <span
 class="math inline">\(\hat{p}\colon V(G)\to \mathbb{R}^3\)</span> by
 concatenation: <span class="math inline">\(\hat{p}(v) = (x(v), y(v),
 z(v))\)</span>, where <span class="math inline">\((x(v), y(v)) =
-p(v)\)</span>. A lift of <span class="math inline">\((G,p)\)</span> is
+p(v)\)</span>. A lift of <span class="math inline">\((G, p)\)</span> is
 <em>polyhedral</em> if, for each face <span
 class="math inline">\(f\)</span> of <span
 class="math inline">\(G\)</span>, the images <span
@@ -511,11 +540,12 @@ class="math inline">\(v\in f\)</span> are coplanar; a polyhedral lift is
 <em>trivial</em> if all points <span
 class="math inline">\(\hat{p}(v)\)</span> are coplanar. Finally, two
 polyhedral lifts <span class="math inline">\(z\)</span> and <span
-class="math inline">\(z’\)</span> are <em>equivalent</em> if their
-difference a constant: <span class="math inline">\(z(u) - z’(u) = z(v) -
-z’(v)\)</span> for all vertices <span class="math inline">\(u\)</span>
-and <span class="math inline">\(v\)</span>. For example, every trivial
-lift is equivalent to the zero lift <span class="math inline">\(h\equiv
+class="math inline">\(z&#39;\)</span> are <em>equivalent</em> if their
+difference a constant: <span class="math inline">\(z(u) - z&#39;(u) =
+z(v) - z&#39;(v)\)</span> for all vertices <span
+class="math inline">\(u\)</span> and <span
+class="math inline">\(v\)</span>. For example, every trivial lift is
+equivalent to the zero lift <span class="math inline">\(h\equiv
 0\)</span>.</p>
 <dl>
 <dt><strong>Theorem [Maxwell, Whiteley]:</strong></dt>
@@ -542,16 +572,16 @@ class="math inline">\(G^*\)</span>. The faces of this embedding are
 correspond to the edges of <span class="math inline">\(G\)</span>; in
 particular, every face of <span
 class="math inline">\(G^\diamond\)</span> has degree <span
-class="math inline">\(4\)</span>.<a href="#fn4" class="footnote-ref"
-id="fnref4" role="doc-noteref"><sup>4</sup></a>
+class="math inline">\(4\)</span>.<a href="#fn5" class="footnote-ref"
+id="fnref5" role="doc-noteref"><sup>5</sup></a>
 </dd>
 <dd>
 
 </dd>
 <dd>
-<p>Let <span class="math inline">\(z\)</span> be any non-trivial
-polyhedral lift of <span class="math inline">\((G,p)\)</span>. For each
-face <span class="math inline">\(f\)</span> of <span
+Let <span class="math inline">\(z\)</span> be any non-trivial polyhedral
+lift of <span class="math inline">\((G,p)\)</span>. For each face <span
+class="math inline">\(f\)</span> of <span
 class="math inline">\(G\)</span>, let the equation <span
 class="math inline">\(z = x^*(f)\cdot x + y^*(f)\cdot y -
 z^*(f)\)</span> denote the plane supporting the lifted face <span
@@ -562,27 +592,27 @@ class="math inline">\(G\)</span> (or equivalently, every edge <span
 class="math inline">\(vf\)</span> of the radial map <span
 class="math inline">\(G^\diamond\)</span>) we immediately have <span
 class="math display">\[
-z(v) + z^*(f)
-~=~ x^*(f)\cdot x(v) + y^*(f)\cdot y(v)
-~=~ p(v) \cdot p^*(f)
+  z(v) + z^*(f)
+  ~=~ x^*(f)\cdot x(v) + y^*(f)\cdot y(v)
+  ~=~ p(v) \cdot p^*(f)
 \]</span> Thus, for every dart <span class="math inline">\(d = \langle
 uv | ab \rangle\)</span> of <span class="math inline">\(G\)</span>, we
 have four identities: <span class="math display">\[
-\begin{aligned}
-    p(u)\cdot p^*(a) &amp;= z(u) + z^*(a) \\
-    p(u)\cdot p^*(b) &amp;= z(u) + z^*(b) \\
-    p(v)\cdot p^*(a) &amp;= z(v) + z^*(a) \\
-    p(v)\cdot p^*(b) &amp;= z(v) + z^*(b)
-\end{aligned}
+  \begin{aligned}
+      p(u)\cdot p^*(a) &amp;= z(u) + z^*(a) \\
+      p(u)\cdot p^*(b) &amp;= z(u) + z^*(b) \\
+      p(v)\cdot p^*(a) &amp;= z(v) + z^*(a) \\
+      p(v)\cdot p^*(b) &amp;= z(v) + z^*(b)
+  \end{aligned}
 \]</span> It follows that <span
 class="math inline">\((p(u)-p(v))\cdot(p^*(a)-p^*(b)) = 0\)</span>. We
 conclude that each edge of <span class="math inline">\((G,p)\)</span> is
 orthogonal to its dual edge in <span class="math inline">\((G^*,
-p^*)\)</span>.</p>
+p^*)\)</span>.
 </dd>
 <dd>
-<p>On the other hand, let <span class="math inline">\((G^*,
-p^*)\)</span> be any reciprocal diagram for <span
+On the other hand, let <span class="math inline">\((G^*, p^*)\)</span>
+be any reciprocal diagram for <span
 class="math inline">\((G,p)\)</span>. For each face <span
 class="math inline">\(f\)</span> of <span
 class="math inline">\(G\)</span> we interpret the dual position vector
@@ -592,11 +622,11 @@ the lifted face <span class="math inline">\(\hat{p}(f)\)</span>. We
 simultaneously compute vertical offsets <span
 class="math inline">\(z^*(f)\)</span> for those support planes and
 heights <span class="math inline">\(z(v)\)</span> for the vertices to
-obtain a consistent polyhedral lift.</p>
+obtain a consistent polyhedral lift.
 </dd>
 <dd>
-<p>We can assign values <span class="math inline">\(z(v)\)</span> and
-<span class="math inline">\(z^*(f)\)</span> to the vertices <span
+We can assign values <span class="math inline">\(z(v)\)</span> and <span
+class="math inline">\(z^*(f)\)</span> to the vertices <span
 class="math inline">\(v\)</span> and faces <span
 class="math inline">\(f\)</span> of <span
 class="math inline">\(G\)</span> by integrating a closed <span
@@ -613,16 +643,17 @@ class="math inline">\(G\)</span>. For each dart <span
 class="math inline">\(d = \langle uv | ab \rangle\)</span> of <span
 class="math inline">\(G\)</span>, reciprocality implies <span
 class="math display">\[
-\begin{aligned}
-    \phi^\diamond(a\mathord\to v) + \phi^\diamond(v\mathord\to b)
+  \begin{aligned}
+      \phi^\diamond(a\mathord\to v) + \phi^\diamond(v\mathord\to b)
 &amp;{}
-        + \phi^\diamond(b\mathord\to u) + \phi^\diamond(u\mathord\to a)
-\\  &amp;=
-    p(v)\cdot p^*(a) - p(v)\cdot p^*(b)
-        + p(u)\cdot p^*(b) - p(u)\cdot p^*(a)
-\\  &amp;=
-    (p(v)-p(u)) \cdot (p^*(a) - p^*(b)) = 0.
-\end{aligned}
+          + \phi^\diamond(b\mathord\to u) + \phi^\diamond(u\mathord\to
+a)
+  \\  &amp;=
+      p(v)\cdot p^*(a) - p(v)\cdot p^*(b)
+          + p(u)\cdot p^*(b) - p(u)\cdot p^*(a)
+  \\  &amp;=
+      (p(v)-p(u)) \cdot (p^*(a) - p^*(b)) = 0.
+  \end{aligned}
 \]</span> Thus, <span class="math inline">\(\phi^\diamond\)</span> is a
 closed, and therefore exact, 1-form on the radial graph <span
 class="math inline">\(G^\diamond\)</span>. It follows that there is a
@@ -639,9 +670,9 @@ class="math inline">\(z^*(f) := -\pi^\diamond(f)\)</span>. By
 construction, for any corner <span class="math inline">\((v, f)\)</span>
 of <span class="math inline">\(G\)</span>, we have <span
 class="math display">\[
-z(v) + z^*(f) = p(v)\cdot p^*(f)
+  z(v) + z^*(f) = p(v)\cdot p^*(f)
 \]</span> and therefore <span class="math display">\[
-z(v) = x(v)\cdot x^*(f) + y(v)\cdot y^*(f) - z^*(f).
+  z(v) = x(v)\cdot x^*(f) + y(v)\cdot y^*(f) - z^*(f).
 \]</span> Thus, the point <span class="math inline">\(\hat{p}(v) =
 (x(v), y(v), z(v))\)</span> lies on the supporting plane of <span
 class="math inline">\(\hat{p}(f)\)</span>, which has equation <span
@@ -650,26 +681,38 @@ z^*(f)\)</span>. We conclude that the vertex heights <span
 class="math inline">\(z(v)\)</span> and facet-plane offsets <span
 class="math inline">\(z^*(f)\)</span> are consistent with a polyhedral
 lift of <span class="math inline">\(G\)</span>. <span
-class="math inline">\(\qquad\square\)</span></p>
+class="math inline">\(\qquad\square\)</span>
 </dd>
 </dl>
 <h2 data-number="1.4" id="a-non-obvious-example-the-anticube"><span
 class="header-section-number">1.4</span> A Non-Obvious Example: The
 “Anticube”</h2>
-<p>Consider the planar framework <span class="math inline">\(\Gamma =
+<p>Maxwell developed his theory of reciprocal frameworks for 3-connected
+planar frameworks, not only for <em>embedded</em> frameworks. Indeed,
+most of the examples in his exposition are not embeddings, and Maxwell
+treats the existence of an appropriate facial structure as obvious.</p>
+<figure>
+<img src="Fig/Maxwell-Fig3+III.png" style="width:60.0%"
+alt="A reciprocal pair of planar frameworks, with parallel corresponding edges, from Maxwell (1864)." />
+<figcaption aria-hidden="true">A reciprocal pair of planar frameworks,
+with parallel corresponding edges, from Maxwell (1864).</figcaption>
+</figure>
+<p>Consider the framework <span class="math inline">\(\Gamma =
 (G,p)\)</span> shown below left, whose underlying graph <span
 class="math inline">\(G\)</span> is the standard cube graph, which is
-planar and 3-connected. The six faces of the cube have vertices <span
-class="math inline">\(1243\)</span>, <span
+both planar and 3-connected. The six faces of the cube have vertices
+<span class="math inline">\(1243\)</span>, <span
 class="math inline">\(1276\)</span>, <span
 class="math inline">\(2457\)</span>, <span
 class="math inline">\(4365\)</span>, <span
 class="math inline">\(3186\)</span>, and <span
-class="math inline">\(5687\)</span>. (Short orthogonal edges have stress
-coefficient <span class="math inline">\(6\)</span>; long orthogonal
-edges have stress coefficient <span class="math inline">\(3\)</span>;
-diagonal edges have stress coefficient <span
-class="math inline">\(-4\)</span>.)</p>
+class="math inline">\(5687\)</span>; four of these faces are
+self-intersecting in this framework. The figure shows an equilibrium
+stress for this framework, where short orthogonal edges have stress
+coefficient <span class="math inline">\(6\)</span>, long orthogonal
+edges have stress coefficient <span class="math inline">\(3\)</span>,
+and diagonal edges have stress coefficient <span
+class="math inline">\(-4\)</span>.</p>
 <p>The resulting reciprocal framework <span
 class="math inline">\(\Gamma^* = (G^*, p^*)\)</span> is shown on the
 right, scaled down by a factor of <span
@@ -1039,7 +1082,7 @@ class="header-section-number">1.9</span> Aptly Named</h2>
 <li>Resolving force loads [Rote and Schulz]</li>
 <li>Rigidity (via LP duality)</li>
 </ul>
-<aside id="footnotes" class="footnotes footnotes-end-of-document"
+<section id="footnotes" class="footnotes footnotes-end-of-document"
 role="doc-endnotes">
 <hr />
 <ol>
@@ -1058,18 +1101,22 @@ triangulations and Voronoi diagrams. That is <em>not</em> a coincidence.
 Neither is the appearance of the unit paraboloid in the previous
 footnote.<a href="#fnref2" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>The fact that not all <em>voltage</em> assignments
+<li id="fn3"><p>This interpretation is consistent with Hooke’s Law for
+linear springs with rest length zero <em>under tension</em>, but not for
+springs under compression.<a href="#fnref3" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>The fact that not all <em>voltage</em> assignments
 satisfy Kirchhoff’s <em>voltage</em> law is an unfortunate byproduct of
-the term’s history. See “red herring principle”.<a href="#fnref3"
+the term’s history. See “red herring principle”.<a href="#fnref4"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>Normally we would consider the faces of the radial
+<li id="fn5"><p>Normally we would consider the faces of the radial
 <em>map</em> <span class="math inline">\(\Sigma^\diamond\)</span> of a
 planar <em>map</em> <span class="math inline">\(\Sigma\)</span>.
 However, because <span class="math inline">\(G\)</span> is 3-connected,
 it has only one combinatorial embedding, its radial <em>graph</em> and
-the faces thereof are well-defined.<a href="#fnref4"
+the faces thereof are well-defined.<a href="#fnref5"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
-</aside>
+</section>
 </body>
 </html>
